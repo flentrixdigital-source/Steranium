@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thank you — Steranium</title>
+  <meta name="claude:search" content="Thank-you page shown after sending the Steranium contact form. Animated check mark, a thank-you message and next steps on a dark purple background. Form confirmation page." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0b0520" />
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <style>
+    .ty{min-height:100vh;display:grid;place-items:center;padding:140px 20px 80px;text-align:center;overflow:hidden}
+    .ty-bg{position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 45% at 50% 40%,rgba(98,58,230,.5),transparent 70%)}
+    .ty-card{max-width:680px;padding:56px 40px 44px;position:relative}
+    .check{width:120px;height:120px;margin:0 auto 30px;position:relative}
+    .check svg{width:100%;height:100%;overflow:visible}
+    .check circle{fill:rgba(124,92,255,.15);stroke:url(#cg);stroke-width:4;stroke-dasharray:340;stroke-dashoffset:340;animation:draw 1s .2s var(--ease) forwards}
+    .check path{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:draw .6s 1s var(--ease) forwards}
+    .check::after{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px solid rgba(167,139,250,.5);animation:ring 2.4s 1.4s var(--ease) infinite;opacity:0}
+    @keyframes draw{to{stroke-dashoffset:0}}
+    .ty h1{font-size:clamp(2rem,4.4vw,3.2rem);margin-bottom:14px}
+    .ty h1 span{display:block}
+    .ty .lead{margin-top:10px}
+    .next{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:36px 0 34px;text-align:left}
+    .next li{padding:16px;border-radius:14px;background:rgba(124,92,255,.1);border:1px solid rgba(167,139,250,.2);font-size:.9rem;color:var(--muted)}
+    .next b{display:block;color:#fff;font-weight:500;margin-bottom:4px}
+    .ty-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+    .spark{position:fixed;width:6px;height:6px;border-radius:50%;pointer-events:none;z-index:5;background:#c4b5fd;box-shadow:0 0 10px #a78bfa;animation:fall var(--d) var(--ease) forwards}
+    @keyframes fall{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(.3);opacity:0}}
+    .mini-nav{position:fixed;top:18px;left:0;right:0;z-index:10}
+    .mini-nav .nav{justify-content:space-between}
+    @media (max-width:640px){.next{grid-template-columns:1fr}.ty-card{padding:40px 22px}}
+  </style>
+</head>
+<body>
+  <header class="mini-nav">
+    <nav class="nav">
+      <a href="index.html" class="brand" aria-label="Steranium home">
+        <svg class="brand-mark" viewBox="0 0 166 181" aria-hidden="true"><use href="#fmark"/></svg><span>Steranium</span>
+      </a>
+      <a href="index.html" class="btn btn-ghost btn-sm">← Back to home</a>
+    </nav>
+  </header>
+
+  <main class="ty">
+    <div class="ty-bg" aria-hidden="true"></div>
+    <section class="ty-card glass">
+      <div class="check" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><linearGradient id="cg" x1="0" x2="1"><stop offset="0" stop-color="#c4b5fd"/><stop offset="1" stop-color="#7c5cff"/></linearGradient></defs>
+          <circle cx="60" cy="60" r="54"/><path d="M38 62l15 15 30-32"/></svg>
+      </div>
+      <h1><span class="h-light" id="hi">Thank you very much</span><span class="grad-text">for inquiring.</span></h1>
+      <p class="lead">We've received your message. <b class="white">We'll get back to you within 24 hours</b> (Mon – Fri).</p>
+
+      <ol class="next">
+        <li><b>1. We review</b>Our team reads your project details.</li>
+        <li><b>2. We reach out</b>You get an email from us to book a call.</li>
+        <li><b>3. Free strategy call</b>30 minutes, with quick wins for your brand.</li>
+      </ol>
+
+      <div class="ty-ctas">
+        <a href="index.html" class="btn btn-primary">Back to Home</a>
+        <a href="index.html#work" class="btn btn-ghost">See Our Work</a>
+      </div>
+    </section>
+  </main>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="fgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9a4ff"/><stop offset="1" stop-color="#7c5cff"/></linearGradient>
+      <symbol id="fmark" viewBox="0 0 166 181"><path fill="url(#fgrad)" d="M0 0H113L166 53H78L58 91L0 37Z"/><path fill="url(#fgrad)" d="M166 181H53L0 128H88L108 90L166 144Z"/></symbol>
+    </defs>
+  </svg>
+
+  <script>
+  {
+    // Personalise with the visitor's first name (saved by the contact form)
+    let name = '';
+    try { name = sessionStorage.getItem('fx-name') || ''; } catch {}
+    if (name) document.getElementById('hi').textContent = 'Thank you very much, ' + name + ',';
+
+    // Small celebration burst (skipped for reduced motion)
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTimeout(() => {
+        const r = document.querySelector('.check').getBoundingClientRect();
+        for (let i = 0; i < 28; i++) {
+          const s = document.createElement('span'); s.className = 'spark';
+          const a = Math.random() * Math.PI * 2, d = 80 + Math.random() * 160;
+          s.style.left = (r.left + r.width / 2) + 'px'; s.style.top = (r.top + r.height / 2) + 'px';
+          s.style.setProperty('--x', Math.cos(a) * d + 'px'); s.style.setProperty('--y', Math.sin(a) * d + 'px');
+          s.style.setProperty('--d', (0.8 + Math.random() * 0.8) + 's');
+          if (i % 3 === 0) s.style.background = '#fff';
+          document.body.appendChild(s); setTimeout(() => s.remove(), 1800);
+        }
+      }, 1300);
+    }
+  }
+  </script>
+</body>
+</html>
